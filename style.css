@@ -1,0 +1,46 @@
+:root{--ink:#1c2b36;--soft:#526472;--line:#ccd7de;--bg:#f3f6f7;--card:#fff;--main:#0b5c6b;--bad:#a92318;--ok:#1d6b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans",sans-serif}
+header{background:var(--main);color:#fff;padding:28px 16px}
+header>div,main,footer{max-width:820px;margin:0 auto}
+header h1{margin:0;font-size:1.6rem;line-height:1.25}
+header p{margin:4px 0 0}
+main{padding:20px 16px}
+footer{padding:8px 16px 40px;color:var(--soft);font-size:.9rem}
+section,fieldset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 18px;min-width:0}
+h2,legend{font-size:1.15rem;font-weight:700;margin:0 0 10px}
+legend{float:left;width:100%;padding:0}
+legend+*{clear:both}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+label{display:block;font-weight:600}
+label small,.hint{display:block;font-weight:400;color:var(--soft);font-size:.88rem}
+input,select{width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:#fff;border:1px solid #8a9ba6;border-radius:6px}
+input[type=checkbox]{width:20px;height:20px;margin:2px 10px 0 0;flex:none}
+.check{display:flex;font-weight:400;margin:12px 0}
+:focus-visible{outline:3px solid #e39a1f;outline-offset:2px}
+button{font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:6px;background:var(--main);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.notice{border-left:5px solid #e39a1f}
+.err{color:var(--bad);font-weight:600;font-size:.9rem}
+[aria-invalid=true]{border:2px solid var(--bad)}
+.done{color:var(--ok);font-weight:600}
+#photoPreview{width:105px;height:135px;object-fit:cover;border:1px solid var(--line);margin-top:8px}
+#appNo{font-size:1.5rem;font-weight:700}
+progress{width:100%;height:14px}
+[hidden]{display:none!important}
+.trap{position:absolute;left:-9999px}
+@media print{header,footer,button,.noprint{display:none}section{border:0}}
+.staff header>div,.staff main{max-width:1200px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td select{min-width:130px;padding:6px;margin:0}
+.small{padding:6px 12px;font-size:.9rem;margin:0 4px 4px 0;font-weight:600}
+.gov{font-size:.85rem;margin:0 0 6px;opacity:.9}
+h3{font-size:1rem;margin:20px 0 8px}
+.wide{grid-column:1/-1}
+.small-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end}
+.links a{display:inline-block;margin:0 18px 8px 0;font-weight:600}
+a{color:var(--main)}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;color:var(--main)}
+.qual{border:1px dashed var(--line);border-radius:6px;padding:12px;margin-bottom:10px}

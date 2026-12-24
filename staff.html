@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Admission staff</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="staff">
+<header><div><h1>Admission staff</h1><p id="institute"></p></div></header>
+<main>
+<p id="msg" class="err" role="alert"></p>
+
+<section id="signin">
+<h2>Sign in</h2>
+<form id="askForm"><label>Work email<input id="email" type="email" required autocomplete="email"></label><p><button>Email me a code</button></p></form>
+<form id="codeForm" hidden><p>If this address is on the staff list, a 6-digit code is on its way. It works for 10 minutes.</p>
+<label>Code<input id="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code"></label><p><button>Sign in</button></p></form>
+</section>
+
+<div id="desk" hidden>
+<p>Signed in as <strong id="who"></strong> <button id="out" class="small" type="button">Sign out</button></p>
+<section>
+<h2>Applications <span id="count"></span></h2>
+<div class="grid"><label>Search name or number<input id="search" type="search"></label><label>Status<select id="filter"></select></label></div>
+<div class="scroll"><table><thead><tr><th>Number</th><th>Name</th><th>Course</th><th>Category</th><th>Submitted</th><th>Status</th><th>Form</th><th id="docHead" hidden>Documents</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="none" hidden>No applications match.</p>
+</section>
+<section id="people" hidden>
+<h2>Who has access</h2>
+<p class="hint">Viewers see every application's status and can download the A4 form. Admins can also open documents, change status and manage this list.</p>
+<ul id="peopleList"></ul>
+<form id="addForm" class="grid"><label>Email<input id="newEmail" type="email" required></label><label>Role<select id="newRole"><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label><p><button>Give access</button></p></form>
+</section>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="form-pdf.js"></script>
+<script src="staff.js"></script>
+</body>
+</html>
