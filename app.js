@@ -69,7 +69,8 @@
       if (n === 1) sel.value = status.trades[0].code;
     }
     status.trades.forEach(t => { const li = document.createElement('li'); li.textContent = t.name + ': ' + t.note + (t.minAge ? ', minimum age ' + t.minAge : ''); $('tradeList').append(li); });
-    $('fee').textContent = status.registrationFee; $('exempt').textContent = status.feeExempt.join(', ');
+    document.querySelectorAll('.js-fee').forEach(e => { e.textContent = status.registrationFee; });
+    document.querySelectorAll('.js-exempt').forEach(e => { e.textContent = status.feeExempt.join(', '); });
     link('notice', status.noticeUrl); link('feeHelp', status.feeHelpUrl);
     $('levelWrap').hidden = !status.trades.some(t => /8th/.test(t.note));
     form.hidden = soon; refresh();
@@ -227,7 +228,7 @@
       for (const k in data) app[k] = data[k] === true ? 'Yes' : data[k] === false ? 'No' : Array.isArray(data[k]) ? data[k].map(q => plain([q.type, q.title, q.inst, q.year, q.mark + '%'].join(', '))).join('; ') : plain(data[k]);
       Object.assign(app, { applicationNo: r.id, submittedAt: r.submittedAt, dateSigned: r.submittedAt.slice(0, 10), aadhaarNo: 'XXXX XXXX ' + data.aadhaarNo.slice(-4), courseName: f.trade1.selectedOptions[0].textContent });
       $('pdf').onclick = () => { try { formPdf(app, photoData, files.map(d => d.id), S).save(r.id + '.pdf'); } catch (e) { $('pdfError').textContent = 'The PDF could not be made on this device. Write down your application number.'; } };
-      form.hidden = $('news').hidden = $('info').hidden = $('status').hidden = true;
+      form.hidden = $('disclaimer').hidden = $('news').hidden = $('info').hidden = $('status').hidden = true;
       $('success').hidden = false; $('success').focus();
     } catch (e) {
       $('formError').textContent = e.message;

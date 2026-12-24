@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ITI admission application</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div><p class="gov">Government of India | Ministry of Skill Development &amp; Entrepreneurship</p><h1 id="institute"></h1><p id="address"></p><p id="course"></p></div></header>
@@ -17,6 +17,17 @@
 <section id="status" class="notice" role="status">Checking whether applications are open…</section>
 
 <section id="news" class="notice" hidden><a id="newsLink"></a></section>
+
+<section id="disclaimer" class="notice must">
+<h2>Important / പ്രധാന അറിയിപ്പ്</h2>
+<p>Your application will be considered only if:</p>
+<ul>
+<li>the ₹<span class="js-fee"></span> registration fee is paid through Bharatkosh and the receipt is uploaded (not needed for <span class="js-exempt"></span>)</li>
+<li>clear and correct scanned copies of all required documents are uploaded</li>
+<li>the reservation certificate is uploaded, if you claim SC, ST, OBC (non-creamy layer), EWS, PH or ex-servicemen reservation</li>
+</ul>
+<p lang="ml">ഭാരത്കോഷ് വഴി രജിസ്ട്രേഷൻ ഫീസ് അടച്ച് രസീത് അപ്‌ലോഡ് ചെയ്യുകയും (<span class="js-exempt"></span> വിഭാഗങ്ങൾക്ക് ഫീസ് ഇല്ല), ആവശ്യമായ എല്ലാ രേഖകളുടെയും വ്യക്തവും ശരിയായതുമായ സ്കാൻ ചെയ്ത പകർപ്പുകൾ അപ്‌ലോഡ് ചെയ്യുകയും ചെയ്ത അപേക്ഷകൾ മാത്രമേ പരിഗണിക്കുകയുള്ളൂ. സംവരണം ആവശ്യപ്പെടുന്നവർ അതിനുള്ള സർട്ടിഫിക്കറ്റും നിർബന്ധമായി അപ്‌ലോഡ് ചെയ്യണം.</p>
+</section>
 
 <div id="info">
 <section>
@@ -32,7 +43,7 @@
 <li>10th pass certificate and mark sheet, in one file / സർട്ടിഫിക്കറ്റ് &amp; മാർക്ക് ലിസ്റ്റ്</li>
 <li>Community certificate (SC, ST, OBC non-creamy layer, EWS), if applicable / കമ്മ്യൂണിറ്റി സർട്ടിഫിക്കറ്റ്</li>
 <li>PH or ex-servicemen certificate, if applicable / ഭിന്നശേഷി / വിമുക്തഭടൻ സർട്ടിഫിക്കറ്റ്</li>
-<li>Registration fee receipt, ₹<span id="fee"></span> through Bharatkosh / ഫീസ് റസീപ്റ്റ്. <strong>Not needed for: <span id="exempt"></span></strong></li>
+<li>Registration fee receipt, ₹<span class="js-fee"></span> through Bharatkosh / ഫീസ് റസീപ്റ്റ്. <strong>Not needed for: <span class="js-exempt"></span></strong></li>
 </ol>
 </section>
 </div>
@@ -102,7 +113,7 @@
 <div class="grid" id="docs"></div></fieldset>
 
 <fieldset id="declSet"><legend>6. Declaration / സാക്ഷ്യപ്പെടുത്തൽ</legend>
-<label class="check"><input type="checkbox" name="declare" required><span>I hereby declare that all information entered matches my certificates. I understand that false information leads to rejection.<small lang="ml">ഈ അപേക്ഷാ ഫോമിൽ ഞാൻ നൽകിയിട്ടുള്ള വിവരങ്ങളെല്ലാം സത്യവും എന്റെ അസ്സൽ സർട്ടിഫിക്കറ്റുകളുമായി പൂർണ്ണമായി പൊരുത്തപ്പെടുന്നതുമാണെന്ന് ഞാൻ സാക്ഷ്യപ്പെടുത്തുന്നു.</small></span></label>
+<label class="check"><input type="checkbox" name="declare" required><span>I hereby declare that all information entered matches my certificates. I understand that false information leads to rejection, and that my application will be considered only with the Bharatkosh fee paid, where it applies, and correct scanned copies, including any reservation certificate.<small lang="ml">ഈ അപേക്ഷാ ഫോമിൽ ഞാൻ നൽകിയിട്ടുള്ള വിവരങ്ങളെല്ലാം സത്യവും എന്റെ അസ്സൽ സർട്ടിഫിക്കറ്റുകളുമായി പൂർണ്ണമായി പൊരുത്തപ്പെടുന്നതുമാണെന്ന് ഞാൻ സാക്ഷ്യപ്പെടുത്തുന്നു.</small></span></label>
 <label class="check"><input type="checkbox" name="consent" required><span>I agree to my details and documents being used for this admission. They are stored privately and seen only by admission staff. <span id="privacy"></span></span></label>
 <label class="check" id="parentConsentWrap" hidden><input type="checkbox" name="parentConsent"><span>I am the parent or guardian of this applicant, who is under 18, and I agree to this application.</span></label>
 <div class="grid"><label>Place / സ്ഥലം *<input name="place" required maxlength="60"></label></div>
@@ -123,9 +134,9 @@
 </section>
 </main>
 <footer id="foot"></footer>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
-<script src="form-pdf.js"></script>
-<script src="app.js"></script>
+<script src="form-pdf.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

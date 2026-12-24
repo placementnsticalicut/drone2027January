@@ -48,7 +48,7 @@ window.formPdf = function (a, photo, slots, site) {
   section('5. Documents submitted online', [['Files', slots.map(s => window.DOC_NAMES[s]).join(', '), true]]);
   room(50);
   font(10.5, true); pdf.text('6. Declaration', L, y + 1); font(9.5);
-  const dec = pdf.splitTextToSize('I certify that the information given above and the documents submitted are true and genuine. I understand that false information leads to rejection of this application. Accepted online on ' + a.submittedAt + (a.parentConsent === 'Yes' ? ', with the agreement of a parent or guardian.' : '.'), W);
+  const dec = pdf.splitTextToSize('I certify that the information given above and the documents submitted are true and genuine. I understand that false information leads to rejection of this application, and that it is considered only with the Bharatkosh fee paid, where it applies, and correct scanned copies, including any reservation certificate. Accepted online on ' + a.submittedAt + (a.parentConsent === 'Yes' ? ', with the agreement of a parent or guardian.' : '.'), W);
   pdf.text(dec, L, y + 7); y += 7 + dec.length * 4.3 + 22;
   font(9.5); pdf.text('Place: ' + a.place + '     Date: ' + dmy(a.dateSigned), L, y - 14);
   font(9); pdf.line(L, y, L + 60, y); pdf.text('Signature of parent or guardian', L, y + 4.5);

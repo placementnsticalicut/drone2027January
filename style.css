@@ -44,3 +44,4 @@ h3{font-size:1rem;margin:20px 0 8px}
 a{color:var(--main)}
 details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;color:var(--main)}
 .qual{border:1px dashed var(--line);border-radius:6px;padding:12px;margin-bottom:10px}
+.must{border-left-color:var(--bad)}
