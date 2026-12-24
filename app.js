@@ -6,7 +6,7 @@
     { id: 'photo', label: 'Recent passport photo / ഫോട്ടോ', photo: true, need: () => true },
     { id: 'marks', label: 'Certificate and mark sheet / മാർക്ക് ലിസ്റ്റ്', need: () => true },
     { id: 'fee', label: 'Bharatkosh fee receipt / ഫീസ് റസീപ്റ്റ്', hint: 'Needed for everyone except ', exempt: true, need: () => !!f.category.value && !feeExempt() },
-    { id: 'community', label: 'Reservation certificate: SC, ST, OBC or EWS / സംവരണ സർട്ടിഫിക്കറ്റ്', hint: 'Needed if you choose any of these categories. OBC: non-creamy layer certificate from the Tahsildar', need: () => !['', 'General'].includes(f.category.value) },
+    { id: 'community', label: 'Reservation certificate: SC, ST, OBC non-creamy layer or EWS / സംവരണ സർട്ടിഫിക്കറ്റ്', hint: 'Needed if you choose any of these categories.', note: 'OBC candidates must upload their non-creamy layer (NCL) certificate from the Tahsildar / OBC വിഭാഗക്കാർ തഹസിൽദാറിൽ നിന്നുള്ള നോൺ-ക്രീമിലെയർ സർട്ടിഫിക്കറ്റ് അപ്‌ലോഡ് ചെയ്യണം', need: () => !['', 'General'].includes(f.category.value) },
     { id: 'special', label: 'PH or ex-servicemen certificate / ഭിന്നശേഷി, വിമുക്തഭടൻ സർട്ടിഫിക്കറ്റ്', hint: 'Needed if you choose either as your special status', need: () => f.specialCat.value !== 'None' }
   ];
   const feeExempt = () => status.feeExempt.includes(f.category.value) || status.feeExempt.includes(f.specialCat.value);
@@ -25,7 +25,7 @@
     s.textContent = d.photo ? 'JPG or PNG' : 'PDF or photo. ' + (d.hint || '');
     if (d.exempt) { const x = document.createElement('span'); x.className = 'js-exempt'; s.append(x); }
     i.type = 'file'; i.name = d.id; i.accept = d.photo ? 'image/jpeg,image/png' : 'application/pdf,.pdf,image/jpeg,image/png';
-    l.append(s, i);
+    if (d.note) { const x = document.createElement('small'); x.className = 'warn'; x.textContent = d.note; l.append(s, x, i); } else l.append(s, i);
     if (d.photo) { const p = new Image(); p.id = 'photoPreview'; p.alt = 'Your photo'; p.hidden = true; l.append(p); }
     $('docs').append(l);
     i.addEventListener('change', () => { delete sent[d.id]; mark(i, ''); if (d.photo) preview(i.files[0]); });
@@ -57,7 +57,7 @@
       $('course').textContent = 'Admission: ' + status.roundName;
       if (!status.open) { $('status').textContent = 'Applications are closed now.'; return; }
       const h = status.closingHour, at = h >= 24 ? '' : ', ' + (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
-      $('status').textContent = 'Last date to apply / അവസാന തീയതി: ' + nice(status.closesOn) + at;
+      $('status').textContent = 'Last date to apply online / ഓൺലൈൻ അപേക്ഷ സമർപ്പിക്കേണ്ട അവസാന തീയതി: ' + nice(status.closesOn) + at;
     }
     $('course').textContent = 'Admission: ' + status.roundName;
     document.title = status.roundName + ' | ' + S.instituteName;
@@ -73,6 +73,13 @@
     document.querySelectorAll('.js-fee').forEach(e => { e.textContent = status.registrationFee; });
     document.querySelectorAll('.js-exempt').forEach(e => { e.textContent = status.feeExempt.join(', '); });
     link('notice', status.noticeUrl); link('feeHelp', status.feeHelpUrl);
+    status.trades.filter(t => t.minAge).forEach(t => {
+      const en = document.createElement('p'), ml = document.createElement('p'); ml.lang = 'ml';
+      en.textContent = t.name + ': you must have completed ' + t.minAge + ' years of age.';
+      ml.textContent = t.name + ' കോഴ്‌സിന് അപേക്ഷകർക്ക് കുറഞ്ഞത് ' + t.minAge + ' വയസ്സ് ഉണ്ടായിരിക്കേണ്ടതാണ്.';
+      $('ages').append(en, ml);
+    });
+    $('aipaNote').hidden = !status.trades.some(t => t.code === 'AIPA');
     $('levelWrap').hidden = !status.trades.some(t => /8th/.test(t.note));
     form.hidden = soon; refresh();
   }
@@ -87,6 +94,7 @@
 
   function refresh() {
     DOCS.forEach(d => { $('star-' + d.id).textContent = d.need() ? ' *' : ''; });
+    $('catHint').textContent = { OBC: 'Upload your non-creamy layer certificate from the Tahsildar in section 5.', SC: 'Upload your SC certificate in section 5.', ST: 'Upload your ST certificate in section 5.', 'General-EWS': 'Upload your EWS certificate in section 5.' }[f.category.value] || '';
     $('itiWrap').hidden = f.hasIti.value !== 'Yes';
     $('levelHead').textContent = f.qualLevel.value === '8th' ? '8th standard' : '10th / SSLC / THSLC';
     $('parentConsentWrap').hidden = !minor();
@@ -100,6 +108,24 @@
     const m = Number(f['marks' + n].value), t = Number(f['total' + n].value);
     f['perc' + n].readOnly = t > 0; if (t > 0 && m <= t) f['perc' + n].value = (m / t * 100).toFixed(2);
   });
+  // Grade calculator: how many subjects have each grade, averaged with the institute's percentages.
+  const GRADES = [['A+', 95], ['A', 85], ['B+', 75], ['B', 65], ['C+', 55], ['C', 45], ['D+', 35], ['D', 30]];
+  let average = '';
+  GRADES.forEach(([g, pct]) => {
+    const l = document.createElement('label'), i = document.createElement('input');
+    i.dataset.g = pct; i.inputMode = 'numeric'; i.maxLength = 2; i.placeholder = '0';
+    l.append(g + ' = ' + pct + '%', i); $('grades').append(l);
+  });
+  $('grades').addEventListener('input', () => {
+    let n = 0, sum = 0;
+    $('grades').querySelectorAll('input').forEach(i => { i.value = i.value.replace(/\D/g, ''); n += Number(i.value); sum += Number(i.value) * i.dataset.g; });
+    average = n ? (sum / n).toFixed(2) : '';
+    $('average').textContent = n ? average + '% over ' + n + (n === 1 ? ' subject' : ' subjects') : 'not worked out yet';
+    $('use10').disabled = $('use12').disabled = !n;
+  });
+  ['10', '12'].forEach(n => $('use' + n).addEventListener('click', () => {
+    f['marks' + n].value = f['total' + n].value = ''; f['perc' + n].readOnly = false; f['perc' + n].value = average; mark(f['perc' + n], ''); f['perc' + n].focus();
+  }));
   $('addQual').addEventListener('click', () => {
     if ($('quals').children.length >= 5) return;
     const row = document.createElement('div'); row.className = 'grid small-grid qual';
@@ -127,7 +153,7 @@
       mobile: tel, fatherMobile: tel, year10: yr, year12: yr, year: yr, marks10: num, total10: num, marks12: num, total12: num, perc10: pc, perc12: pc, mark: pc,
       email: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Enter a full email address'], pinCode: [/^[1-9]\d{5}$/, 'Enter a 6-digit PIN code'], aadhaarNo: [/^\d{12}$/, 'Enter all 12 digits']
     };
-    for (const el of form.querySelectorAll('#lockable input, #lockable select, #declSet input')) {
+    for (const el of form.querySelectorAll('#lockable input:not([data-g]), #lockable select, #declSet input')) {
       const v = el.type === 'checkbox' ? el.checked : el.value.trim();
       let need = el.required;
       if (/^iti/.test(el.name)) need = f.hasIti.value === 'Yes';
@@ -197,7 +223,7 @@
       if (bad.length) { $('formError').textContent = bad.length === 1 ? 'One entry needs attention.' : bad.length + ' entries need attention.'; bad[0].focus(); return; }
       if (!S.backendUrl) { $('formError').textContent = 'Everything is filled in correctly. This is a preview, so nothing was sent.'; return; }
       const data = {};
-      for (const el of form.querySelectorAll('#lockable input:not([data-q]), #lockable select:not([data-q]), #declSet input, .trap input')) data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+      for (const el of form.querySelectorAll('#lockable input:not([data-q]):not([data-g]), #lockable select:not([data-q]), #declSet input, .trap input')) data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
       data.otherQuals = [...$('quals').children].map(row => Object.fromEntries([...row.querySelectorAll('[data-q]')].map(e => [e.dataset.q, e.value.trim()])));
       const files = DOCS.filter(d => f[d.id].files[0]);
       $('progressBox').hidden = false;

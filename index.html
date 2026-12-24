@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ITI admission application</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><div><p class="gov">Government of India | Ministry of Skill Development &amp; Entrepreneurship</p><h1 id="institute"></h1><p id="address"></p><p id="course"></p></div></header>
@@ -41,10 +41,19 @@
 <ol>
 <li>Passport size photo / പാസ്പോർട്ട് സൈസ് ഫോട്ടോ</li>
 <li>10th pass certificate and mark sheet, in one file / സർട്ടിഫിക്കറ്റ് &amp; മാർക്ക് ലിസ്റ്റ്</li>
-<li>Community certificate (SC, ST, OBC non-creamy layer, EWS), if applicable / കമ്മ്യൂണിറ്റി സർട്ടിഫിക്കറ്റ്</li>
+<li>Community certificate, if applicable / കമ്മ്യൂണിറ്റി സർട്ടിഫിക്കറ്റ്: SC, ST or EWS certificate from the Tahsildar. <strong>OBC candidates need a non-creamy layer (NCL) certificate from the Tahsildar</strong> / <strong>OBC വിഭാഗക്കാർക്ക് തഹസിൽദാറിൽ നിന്നുള്ള നോൺ-ക്രീമിലെയർ സർട്ടിഫിക്കറ്റ് വേണം</strong></li>
 <li>PH or ex-servicemen certificate, if applicable / ഭിന്നശേഷി / വിമുക്തഭടൻ സർട്ടിഫിക്കറ്റ്</li>
-<li>Registration fee receipt, ₹<span class="js-fee"></span> through Bharatkosh / ഫീസ് റസീപ്റ്റ്. <strong>Not needed for: <span class="js-exempt"></span></strong></li>
+<li>Registration fee receipt, ₹<span class="js-fee"></span> through Bharatkosh / ഫീസ് റസീപ്റ്റ്. <strong>Not needed for: <span class="js-exempt"></span></strong> / <span class="js-exempt"></span> വിഭാഗങ്ങൾക്ക് അപേക്ഷാ ഫീസ് ഉണ്ടായിരിക്കുന്നതല്ല</li>
 </ol>
+</section>
+<section>
+<h2>Age criteria / പ്രായപരിധി</h2>
+<div id="ages"></div>
+</section>
+<section>
+<h2>Upload rules / അപ്‌ലോഡ് നിർദ്ദേശങ്ങൾ</h2>
+<p>Each PDF must be 2 MB or less. Photos are made smaller for you. Check that every page is clear and complete before you upload it.</p>
+<p lang="ml">അപ്‌ലോഡ് ചെയ്യുന്ന PDF ഫയലുകളുടെ വലുപ്പം 2 MB-യിൽ കൂടരുത്. എല്ലാ പേജുകളും വ്യക്തമാണെന്ന് ഉറപ്പാക്കിയ ശേഷം മാത്രം അപ്‌ലോഡ് ചെയ്യുക.</p>
 </section>
 </div>
 
@@ -61,7 +70,7 @@
 <label>Date of birth / ജനന തീയതി *<input name="dob" type="date" required><small id="ageHint"></small></label>
 <label>Gender / ലിംഗം *<select name="gender" required><option value="">Choose</option><option>Male</option><option>Female</option><option>Other</option></select></label>
 <label>Aadhaar number / ആധാർ നമ്പർ *<input name="aadhaarNo" required maxlength="12" inputmode="numeric" autocomplete="off"></label>
-<label>Category / വിഭാഗം *<select name="category" required><option value="">Choose</option><option>General</option><option>General-EWS</option><option>OBC</option><option>SC</option><option>ST</option></select></label>
+<label>Category / വിഭാഗം *<select name="category" required><option value="">Choose</option><option>General</option><option>General-EWS</option><option value="OBC">OBC (non-creamy layer)</option><option>SC</option><option>ST</option></select><small id="catHint"></small></label>
 <label>Special status / പ്രത്യേക വിഭാഗം<select name="specialCat"><option>None</option><option value="PH">Physically Handicapped (PH)</option><option>Ex-Servicemen</option></select></label>
 </div></fieldset>
 
@@ -74,12 +83,16 @@
 </div></fieldset>
 
 <fieldset><legend>4. Education / വിദ്യാഭ്യാസ യോഗ്യതകൾ</legend>
-<label id="levelWrap" hidden>Qualifying exam / യോഗ്യതാ തലം *<select name="qualLevel"><option value="10th">10th / SSLC / THSLC</option><option value="8th">8th (enough for Welder only)</option></select></label>
+<label id="levelWrap" hidden>Qualifying exam / യോഗ്യതാ തലം *<select name="qualLevel"><option value="10th">10th / SSLC / THSLC</option><option value="8th">8th (enough for Welder only)</option></select><small>Choose 8th only if you have not passed 10th and are applying for Welder.</small></label>
 <h3 id="levelHead">10th / SSLC / THSLC</h3>
-<details><summary>My certificate shows grades, not marks / ഗ്രേഡ് കണക്കാക്കേണ്ട വിധം</summary>
-<p>Leave the marks empty. Change each subject's grade to a percentage, then type the average in the percentage box.</p>
-<p>A+ = 95, A = 85, B+ = 75, B = 65, C+ = 55, C = 45, D+ = 35, D = 30</p>
-<p lang="ml">ഗ്രേഡ് ഉള്ളവർ എല്ലാ വിഷയങ്ങളുടെയും തുല്യമായ ശതമാനത്തിന്റെ ശരാശരി കണക്കാക്കി ശതമാനം (%) കോളത്തിൽ ടൈപ്പ് ചെയ്യുക. മാർക്കുകൾ നൽകുമ്പോൾ ശതമാനം തനിയെ കണക്കാക്കപ്പെടും.</p></details>
+<div class="guide">
+<h4>If your certificate shows grades / ഗ്രേഡ് കണക്കാക്കേണ്ട വിധം</h4>
+<p>Leave the marks empty and give the percentage. Each grade counts as the percentage shown here. Type how many subjects have each grade, and the average is worked out for you.</p>
+<p lang="ml">സർട്ടിഫിക്കറ്റിൽ മാർക്കുകൾക്ക് പകരം ഗ്രേഡുകളാണെങ്കിൽ, ഓരോ ഗ്രേഡും എത്ര വിഷയങ്ങൾക്ക് ലഭിച്ചു എന്ന് താഴെ ടൈപ്പ് ചെയ്യുക. എല്ലാ വിഷയങ്ങളുടെയും ശതമാനത്തിന്റെ ശരാശരി തനിയെ കണക്കാക്കപ്പെടും. മാർക്കുകൾ ലഭ്യമാണെങ്കിൽ അത് നൽകുമ്പോഴും ശതമാനം തനിയെ കണക്കാക്കപ്പെടും.</p>
+<div class="grades" id="grades"></div>
+<p><strong>Average: <span id="average">not worked out yet</span></strong></p>
+<p><button type="button" class="small" id="use10" disabled>Use for 10th</button> <button type="button" class="small" id="use12" disabled>Use for Plus Two</button></p>
+</div>
 <div class="grid small-grid">
 <label>Board / ബോർഡ് *<input name="board10" required maxlength="80" placeholder="Kerala Board, CBSE…"></label>
 <label>Passing year / വർഷം *<input name="year10" required maxlength="4" inputmode="numeric"></label>
@@ -88,6 +101,7 @@
 <label>Percentage (%) *<input name="perc10" required maxlength="6" inputmode="decimal"></label>
 </div>
 <h3>Plus Two (+2), if completed</h3>
+<p class="hint" id="aipaNote" hidden>A Plus Two Science background is highly desirable for Artificial Intelligence Programming Assistant (AIPA). / പ്ലസ് ടു സയൻസ് പശ്ചാത്തലം ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ് പ്രോഗ്രാമിങ് അസിസ്റ്റന്റ് (AIPA) കോഴ്‌സിലേക്ക് ഏറെ അനുയോജ്യമാണ്.</p>
 <div class="grid small-grid">
 <label>Board and stream<input name="board12" maxlength="80" placeholder="HSE Science, VHSE…"></label>
 <label>Passing year<input name="year12" maxlength="4" inputmode="numeric"></label>
@@ -134,9 +148,9 @@
 </section>
 </main>
 <footer id="foot"></footer>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
-<script src="form-pdf.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="form-pdf.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
