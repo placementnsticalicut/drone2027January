@@ -16,7 +16,8 @@
   $('institute').textContent = S.instituteName;
   $('course').textContent = 'ITI admission';
   $('address').textContent = S.address + ' | Ph: ' + S.contactPhone;
-  $('foot').textContent = [S.address, 'Phone ' + S.contactPhone, S.contactEmail].filter(Boolean).join(' · ');
+  $('call').textContent = S.contactMobile; $('call').href = 'tel:+91' + S.contactMobile;
+  $('foot').textContent = [S.address, 'Phone ' + S.contactPhone, 'Mobile ' + S.contactMobile, S.contactEmail].filter(Boolean).join(' · ');
   $('privacy').textContent = 'To correct or delete them, write to ' + S.contactEmail + '.';
 
   DOCS.forEach(d => {

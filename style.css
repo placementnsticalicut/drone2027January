@@ -49,3 +49,4 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;color:var(--main)
 h4{margin:0 0 6px;font-size:.98rem}
 .grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;font-size:.92rem}
 label small.warn{color:var(--bad);font-weight:600}
+.call{color:#fff;font-weight:700}
