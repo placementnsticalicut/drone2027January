@@ -5,9 +5,9 @@
   const DOCS = [
     { id: 'photo', label: 'Recent passport photo / ഫോട്ടോ', photo: true, need: () => true },
     { id: 'marks', label: 'Certificate and mark sheet / മാർക്ക് ലിസ്റ്റ്', need: () => true },
-    { id: 'fee', label: 'Bharatkosh fee receipt / ഫീസ് റസീപ്റ്റ്', need: () => !!f.category.value && !feeExempt() },
-    { id: 'community', label: 'Community or EWS certificate / ജാതി സർട്ടിഫിക്കറ്റ്', hint: 'OBC: non-creamy layer certificate from the Tahsildar', need: () => !['', 'General'].includes(f.category.value) },
-    { id: 'special', label: 'PH or ex-servicemen certificate / ഭിന്നശേഷി, വിമുക്തഭടൻ സർട്ടിഫിക്കറ്റ്', need: () => f.specialCat.value !== 'None' }
+    { id: 'fee', label: 'Bharatkosh fee receipt / ഫീസ് റസീപ്റ്റ്', hint: 'Needed for everyone except ', exempt: true, need: () => !!f.category.value && !feeExempt() },
+    { id: 'community', label: 'Reservation certificate: SC, ST, OBC or EWS / സംവരണ സർട്ടിഫിക്കറ്റ്', hint: 'Needed if you choose any of these categories. OBC: non-creamy layer certificate from the Tahsildar', need: () => !['', 'General'].includes(f.category.value) },
+    { id: 'special', label: 'PH or ex-servicemen certificate / ഭിന്നശേഷി, വിമുക്തഭടൻ സർട്ടിഫിക്കറ്റ്', hint: 'Needed if you choose either as your special status', need: () => f.specialCat.value !== 'None' }
   ];
   const feeExempt = () => status.feeExempt.includes(f.category.value) || status.feeExempt.includes(f.specialCat.value);
   let soon = false, status = null, photoData = '', ticket = null, sent = {}, busy = false;
@@ -21,8 +21,9 @@
 
   DOCS.forEach(d => {
     const l = document.createElement('label'), s = document.createElement('small'), i = document.createElement('input');
-    l.id = 'wrap-' + d.id; l.append(d.label + ' *');
-    s.textContent = d.hint || (d.photo ? 'JPG or PNG' : 'PDF or photo');
+    l.id = 'wrap-' + d.id; const star = document.createElement('span'); star.id = 'star-' + d.id; l.append(d.label, star);
+    s.textContent = d.photo ? 'JPG or PNG' : 'PDF or photo. ' + (d.hint || '');
+    if (d.exempt) { const x = document.createElement('span'); x.className = 'js-exempt'; s.append(x); }
     i.type = 'file'; i.name = d.id; i.accept = d.photo ? 'image/jpeg,image/png' : 'application/pdf,.pdf,image/jpeg,image/png';
     l.append(s, i);
     if (d.photo) { const p = new Image(); p.id = 'photoPreview'; p.alt = 'Your photo'; p.hidden = true; l.append(p); }
@@ -85,7 +86,7 @@
   const minor = () => !!f.dob.value && ageOn(f.dob.value, today()) < 18;
 
   function refresh() {
-    DOCS.forEach(d => { $('wrap-' + d.id).hidden = !d.need(); });
+    DOCS.forEach(d => { $('star-' + d.id).textContent = d.need() ? ' *' : ''; });
     $('itiWrap').hidden = f.hasIti.value !== 'Yes';
     $('levelHead').textContent = f.qualLevel.value === '8th' ? '8th standard' : '10th / SSLC / THSLC';
     $('parentConsentWrap').hidden = !minor();
@@ -144,7 +145,6 @@
     }
     for (const d of DOCS) {
       const el = f[d.id], file = el.files[0];
-      if (!d.need()) { mark(el, ''); continue; }
       let m = '';
       if (!file) m = d.need() ? 'Choose a file' : '';
       else if (!d.photo && !/^image\/(jpeg|png)$/.test(file.type)) {
@@ -199,7 +199,7 @@
       const data = {};
       for (const el of form.querySelectorAll('#lockable input:not([data-q]), #lockable select:not([data-q]), #declSet input, .trap input')) data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
       data.otherQuals = [...$('quals').children].map(row => Object.fromEntries([...row.querySelectorAll('[data-q]')].map(e => [e.dataset.q, e.value.trim()])));
-      const files = DOCS.filter(d => d.need() && f[d.id].files[0]);
+      const files = DOCS.filter(d => f[d.id].files[0]);
       $('progressBox').hidden = false;
       step('Starting…', 0);
       if (!ticket) { const r = await call({ action: 'start', data }, 1); ticket = { id: r.id, token: r.token }; }
